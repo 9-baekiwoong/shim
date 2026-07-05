@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:/Users/배기웅/새 폴더/개인 과제\" && ls -la && echo \"---PARENT---\" && ls -la ..)",
+      "WebSearch",
+      "WebFetch(domain:noonnu.cc)",
+      "Bash(curl -sI \"https://cdn.jsdelivr.net/gh/projectnoonnu/2508-2@1.0/OkDanDan-Bold.woff2\")",
+      "Bash(curl -s -o \"css/fonts/OkDanDan-Bold.woff2\" \"https://cdn.jsdelivr.net/gh/projectnoonnu/2508-2@1.0/OkDanDan-Bold.woff2\")",
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget"
+    ]
+  }
+}

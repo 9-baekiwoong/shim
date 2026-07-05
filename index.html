@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf6ec" />
+  <meta name="description" content="지친 마음이 잠시 머물다 갈 수 있는 인터랙티브 힐링 공간. 빗소리, 벽난로, 자는 고양이, 파도, 촛불, 눈 내리는 창밖을 천천히 바라보고 만져보세요." />
+  <title>쉼 · 잠시 머무는 동화 속 휴식</title>
+
+  <link rel="preconnect" href="#" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== 화면 낭독기(스크린 리더) 전용 건너뛰기 링크 ===== -->
+  <a class="skip-link" href="#scene-menu">본문(휴식 공간 선택)으로 건너뛰기</a>
+
+  <!-- ============================================================
+       메인 랜딩 / 씬 선택 화면
+       ============================================================ -->
+  <main id="app">
+
+    <!-- 부드럽게 떠다니는 배경 (별·구름 느낌의 은은한 빛무리) -->
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="orb orb--1"></span>
+      <span class="orb orb--2"></span>
+      <span class="orb orb--3"></span>
+      <span class="orb orb--4"></span>
+    </div>
+
+    <!-- 랜딩 히어로 -->
+    <header class="hero" id="hero">
+      <p class="hero__eyebrow">잠깐, 숨 고르기</p>
+      <h1 class="hero__title">쉼</h1>
+      <p class="hero__subtitle">
+        여기서는 아무것도 하지 않아도 괜찮아요.<br />
+        그저 바라보고, 듣고, 천천히 만져보세요.
+      </p>
+      <button class="hero__cta" type="button" data-scroll-to="scene-menu">
+        오늘의 휴식 고르기
+      </button>
+    </header>
+
+    <!-- 힐링 콘텐츠 카드 메뉴 -->
+    <section id="scene-menu" class="menu" aria-label="휴식 공간 선택">
+      <h2 class="menu__heading">오늘은 어떤 곳에서 쉬어갈까요?</h2>
+      <ul class="cards" id="cards" role="list">
+        <!-- 카드들은 js/app.js 에서 씬 목록을 읽어 자동 생성됩니다 -->
+      </ul>
+      <p class="menu__hint">카드를 선택하면 소리와 함께 공간이 열려요. 소리는 언제든 끌 수 있어요.</p>
+    </section>
+
+    <footer class="site-foot">
+      <p>천천히 머물다 가세요 · 순수 HTML · CSS · JavaScript로 만든 작은 쉼터</p>
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       씬(콘텐츠) 오버레이 : 카드를 누르면 이 위로 열립니다
+       ============================================================ -->
+  <div id="scene-stage" class="stage" aria-hidden="true" role="dialog" aria-modal="true" aria-label="휴식 공간">
+    <!-- 각 씬의 캔버스/DOM 이 여기에 그려집니다 -->
+    <div id="scene-root" class="stage__root"></div>
+
+    <!-- 씬 상단의 조용한 컨트롤 바 -->
+    <div class="stage__ui">
+      <button id="btn-back" class="ui-btn ui-btn--back" type="button" aria-label="휴식 공간에서 나가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>나가기</span>
+      </button>
+
+      <div class="stage__title" id="stage-title" aria-live="polite"></div>
+
+      <div class="sound-control">
+        <button id="btn-mute" class="ui-btn ui-btn--icon" type="button" aria-label="소리 끄기" aria-pressed="false">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8c1.5 1 1.5 7 0 8M18.5 6c3 2 3 10 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <input id="volume" class="volume" type="range" min="0" max="100" value="55"
+               aria-label="소리 크기 조절" />
+      </div>
+    </div>
+
+    <!-- 씬마다 다른 안내 문구 (은은하게 떴다가 사라짐) -->
+    <p id="scene-hint" class="scene-hint" aria-live="polite"></p>
+  </div>
+
+  <!-- 스크립트: 순서대로 로드 (모듈 없이도 file:// 로 바로 열려요) -->
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/scenes/rain.js"></script>
+  <script src="js/scenes/fireplace.js"></script>
+  <script src="js/scenes/cat.js"></script>
+  <script src="js/scenes/waves.js"></script>
+  <script src="js/scenes/candle.js"></script>
+  <script src="js/scenes/snow.js"></script>
+  <script>HEAL.start();</script>
+</body>
+</html>
